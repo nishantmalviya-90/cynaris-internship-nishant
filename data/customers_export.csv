@@ -1,0 +1,7 @@
+customer_id,customer_name,email,city,age
+1,Rahul Sharma,rahul@gmail.com,Bhopal,25
+2,Priya Verma,priya@gmail.com,Indore,23
+3,Amit Patel,amit@gmail.com,Mumbai,30
+4,Neha Singh,neha@gmail.com,Bhopal,28
+5,Rohit Jain,rohit@gmail.com,Delhi,35
+6,Karan Mehta,,Bhopal,26
