@@ -1,0 +1,88 @@
+
+contract:
+  name: customer_data_contract
+  version: "1.0"
+  description: "Data quality contract for Indian e-commerce customer data"
+
+  producer: "Nishant - Data Provider"
+  consumer: "BI Dashboard"
+
+  dataset:
+    name: customers
+    source: "datasets/indian_ecommerce/customers.csv"
+    expected_records: 700
+    columns:
+      customer_id:
+        type: integer
+        nullable: false
+        unique: true
+        classification: internal_identifier
+
+      customer_name:
+        type: string
+        nullable: false
+        classification: pii
+
+      email:
+        type: string
+        nullable: false
+        format: email
+        classification: pii
+
+      city:
+        type: string
+        nullable: false
+        classification: location_data
+
+      state:
+        type: string
+        nullable: false
+        classification: location_data
+
+      signup_date:
+        type: date
+        nullable: false
+        classification: non_sensitive
+
+      customer_segment:
+        type: string
+        nullable: false
+        allowed_values:
+          - VIP
+          - Regular
+          - New
+        classification: business_data
+
+  quality_slas:
+    completeness: "100% non-null for required columns"
+    uniqueness: "100% unique customer_id"
+    validity: "100% valid email format"
+    consistency: "Customer segments must match allowed values"
+    accuracy: "To be verified against the source system"
+    timeliness: "To be finalized with the data producer"
+
+  freshness:
+    expected_frequency: "Daily"
+    maximum_delay: "24 hours"
+    note: "Proposed SLA; confirm with producer"
+
+  pii_protection:
+    customer_name:
+      classification: pii
+      strategy: "Mask name in non-production environments"
+
+    email:
+      classification: pii
+      strategy: "Mask email or use tokenization"
+
+    customer_id:
+      classification: internal_identifier
+      strategy: "Use tokenized identifier where direct identification is unnecessary"
+
+    city:
+      classification: location_data
+      strategy: "Restrict access where detailed location is not required"
+
+    state:
+      classification: location_data
+      strategy: "Restrict access where detailed location is not required"
